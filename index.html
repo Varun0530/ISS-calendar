@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISS Calendar</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-left">
+      <img
+        class="header-logo"
+        src="./tetra-pak-logo_new (1).bmp"
+        alt="Tetra Pak logo"
+      />
+      <button class="menu-btn" id="menuToggle" aria-label="Toggle menu" aria-controls="primarySidebar" aria-expanded="true">☰</button>
+    </div>
+    <div class="header-center">
+      <h1 class="title">Welcome to ISS Calendar</h1>
+    </div>
+    <div class="header-actions">
+      <button class="dot profile-trigger" id="profileTrigger" aria-label="Open user details">PN</button>
+    </div>
+  </header>
+
+  <div class="layout" id="layoutRoot">
+    <aside class="sidebar" id="primarySidebar">
+      <ul class="side-nav">
+        <li class="side-item">
+          <button class="side-link active">
+            <span class="icon">🏠</span>
+            <span class="label">My Calendar</span>
+          </button>
+        </li>
+        <li class="side-item has-panel" id="teamsItem">
+          <button class="side-link with-caret" id="teamsToggle" aria-expanded="false">
+            <span class="icon">👥</span>
+            <span class="label">Teams Calendar</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="side-panel" id="teamsPanel">
+            <button class="sub-link team-option active" data-employee="pragati">Pragati Nemade</button>
+            <button class="sub-link team-option" data-employee="abhishek">Abhishek Bhera</button>
+            <button class="sub-link team-option" data-employee="kiran">Kiran Shetty</button>
+            <button class="sub-link team-option" data-employee="sneha">Sneha Kulkarni</button>
+            <button class="sub-link team-option" data-employee="rahul">Rahul Patil</button>
+          </div>
+        </li>
+        <li class="side-item">
+          <button class="side-link with-caret" id="issToggle" aria-expanded="false">
+            <span class="icon">📌</span>
+            <span class="label">ISS Calendar</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="side-panel search-panel" id="issPanel">
+            <label for="issSearch" class="search-label">Search ISS Calendar</label>
+            <input id="issSearch" class="iss-search-input" type="search" placeholder="Search employee or code..." />
+          </div>
+        </li>
+        <li class="side-item">
+          <button class="side-link">
+            <span class="icon">🧾</span>
+            <span class="label">Leave List</span>
+          </button>
+        </li>
+        <li class="side-item has-panel" id="statusItem">
+          <button class="side-link with-caret" id="statusToggle" aria-expanded="false">
+            <span class="icon">🧭</span>
+            <span class="label">Status Codes</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="side-panel status-panel" id="statusPanel">
+            <div class="status-panel-title">Status Code Legend</div>
+            <div class="status-legend-list" id="statusLegendList"></div>
+          </div>
+        </li>
+      </ul>
+    </aside>
+    <button class="overlay" id="overlay" aria-label="Close menu"></button>
+
+    <main class="content">
+      <section class="calendar-shell">
+        <div class="profile-banner">
+          <div class="profile-main">
+            <img
+              class="profile-photo"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23617cff'/%3E%3Cstop offset='100%25' stop-color='%232e4ba7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='112' height='112' rx='22' fill='url(%23g)'/%3E%3Ccircle cx='56' cy='43' r='18' fill='%23f6d5bf'/%3E%3Cpath d='M28 94c4-16 16-25 28-25s24 9 28 25' fill='%23f6d5bf'/%3E%3Cpath d='M36 44c0-11 9-20 20-20 8 0 15 4 18 11-4-2-9-3-15-3-9 0-17 5-23 12z' fill='%232d2f44'/%3E%3C/svg%3E"
+              alt="Employee photo"
+            />
+            <div class="profile-copy">
+              <h2 id="employeeName">Pragati Nemade</h2>
+              <p id="employeeMeta">M | Morning</p>
+            </div>
+          </div>
+          <div class="profile-shift">
+            <label for="shiftSelect">Shift</label>
+            <select id="shiftSelect">
+              <option selected>Morning</option>
+              <option>General</option>
+              <option>Evening</option>
+              <option>Night</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="month-bar">
+          <button class="month-btn">◀ Previous</button>
+          <span id="monthLabel">April 2026 - Pragati Nemade</span>
+          <button class="month-btn">Next ▶</button>
+        </div>
+
+        <div class="calendar-area">
+          <div class="weekday-row">
+            <div class="weekday">Mon</div>
+            <div class="weekday">Tue</div>
+            <div class="weekday">Wed</div>
+            <div class="weekday">Thu</div>
+            <div class="weekday">Fri</div>
+            <div class="weekday">Sat</div>
+            <div class="weekday">Sun</div>
+          </div>
+
+          <div class="grid" aria-label="Calendar grid">
+            <div class="day outside-month">30</div>
+            <div class="day outside-month">31</div>
+            <div class="day in-month" data-day="1">1</div>
+            <div class="day in-month" data-day="2">2</div>
+            <div class="day in-month" data-day="3">3</div>
+            <div class="day in-month" data-day="4">4</div>
+            <div class="day in-month" data-day="5">5</div>
+            <div class="day in-month" data-day="6">6</div>
+            <div class="day in-month" data-day="7">7</div>
+            <div class="day in-month today" data-day="8">8</div>
+            <div class="day in-month" data-day="9">9</div>
+            <div class="day in-month" data-day="10">10</div>
+            <div class="day in-month" data-day="11">11</div>
+            <div class="day in-month" data-day="12">12</div>
+            <div class="day in-month" data-day="13">13</div>
+            <div class="day in-month" data-day="14">14</div>
+            <div class="day in-month" data-day="15">15</div>
+            <div class="day in-month" data-day="16">16</div>
+            <div class="day in-month" data-day="17">17</div>
+            <div class="day in-month" data-day="18">18</div>
+            <div class="day in-month" data-day="19">19</div>
+            <div class="day in-month" data-day="20">20</div>
+            <div class="day in-month" data-day="21">21</div>
+            <div class="day in-month" data-day="22">22</div>
+            <div class="day in-month" data-day="23">23</div>
+            <div class="day in-month" data-day="24">24</div>
+            <div class="day in-month" data-day="25">25</div>
+            <div class="day in-month" data-day="26">26</div>
+            <div class="day in-month" data-day="27">27</div>
+            <div class="day in-month" data-day="28">28</div>
+            <div class="day in-month" data-day="29">29</div>
+            <div class="day in-month" data-day="30">30</div>
+            <div class="day outside-month">1</div>
+            <div class="day outside-month">2</div>
+            <div class="day outside-month">3</div>
+          </div>
+
+          <div class="date-status-dropdown" id="dateStatusDropdown" aria-hidden="true">
+            <div class="date-status-head">
+              <strong id="selectedDateLabel">Select a date</strong>
+              <button class="close-dropdown-btn" id="closeDateDropdown" aria-label="Close status selector">✕</button>
+            </div>
+            <input id="dateStatusSearch" class="date-status-search" type="search" placeholder="Search status code..." />
+            <div class="date-status-options" id="dateStatusOptions"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="profile-popup-backdrop" id="profilePopupBackdrop" aria-hidden="true">
+    <section class="profile-popup" id="profilePopupPanel" role="dialog" aria-modal="true" aria-labelledby="profilePopupTitle">
+      <div class="profile-popup-head">
+        <h3 id="profilePopupTitle">User Details</h3>
+        <button class="profile-popup-close" id="profilePopupClose" aria-label="Close user details">✕</button>
+      </div>
+      <div class="profile-popup-body">
+        <div class="profile-row"><span>Name</span><strong id="popupName">Pragati Nemade</strong></div>
+        <div class="profile-row"><span>Manager</span><strong id="popupManager">Rajesh Kumar</strong></div>
+        <div class="profile-row"><span>User ID</span><strong id="popupUserId">TP-00127</strong></div>
+        <div class="profile-row"><span>Location</span><strong id="popupLocation">Chakan</strong></div>
+        <div class="profile-row"><span>Shift</span><strong id="popupShift">Morning</strong></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
